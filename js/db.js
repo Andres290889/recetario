@@ -8,3 +8,6 @@ export const todas=()=>tx('recetas','readonly',s=>s.getAll());
 export const obtener=id=>tx('recetas','readonly',s=>s.get(id));
 export const guardar=r=>tx('recetas','readwrite',s=>s.put(r));
 export const importar=async arr=>{for(const r of arr){r.id=r.id||crypto.randomUUID();await guardar(r)}return arr.length};
+export const borrar=async id=>{await tx('recetas','readwrite',s=>s.delete(id));await tx('fotos','readwrite',s=>s.delete(id))};
+export const guardarFoto=(id,blob)=>tx('fotos','readwrite',s=>s.put({id,blob}));
+export const fotoBlob=async id=>(await tx('fotos','readonly',s=>s.get(id)))?.blob;

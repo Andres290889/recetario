@@ -1,2 +1,3 @@
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const color=p=>({res:'#B5341C',cerdo:'#B5341C',pollo:'#B5341C',huevo:'#C99A2E'}[p]||'#4F5E24');
+export const reducir=(file,max=1000)=>new Promise(ok=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.8);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)});

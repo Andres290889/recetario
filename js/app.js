@@ -12,10 +12,10 @@ const tabs=[
 async function pintar(){
  const [,ruta,arg]=(location.hash||'#/recetas').split('/');
  const t=tabs.find(x=>x[0]==='#/'+ruta)||tabs[0];
- const p=ruta==='receta'?receta:t[3];
+ const p=ruta==='receta'?receta:ruta==='editar'?agregar:t[3];
  const v=document.getElementById('vista');
  v.innerHTML=await p.render(arg);
- p.montar?.(v);
+ p.montar?.(v,arg);
  document.getElementById('tabs').innerHTML=tabs.map(([r,n,i])=>`<a href="${r}"${r===t[0]?' aria-current="page"':''}>${svg(i)}${n}</a>`).join('');
  scrollTo(0,0);
 }
